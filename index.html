@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tangkap Hatiku 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #6c5b7b 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .game-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .title {
+            font-family: 'Pacifico', cursive;
+            font-size: 48px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .instruction {
+            font-size: 20px;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 30px;
+            border-radius: 25px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        .score-board {
+            position: absolute;
+            top: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .score {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ff6b9d;
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 16px;
+            color: #666;
+            text-align: center;
+        }
+
+        .basket {
+            position: absolute;
+            bottom: 50px;
+            width: 120px;
+            height: 100px;
+            font-size: 80px;
+            cursor: pointer;
+            transition: transform 0.05s;
+            z-index: 5;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 40px;
+            cursor: pointer;
+            animation: fall linear;
+            z-index: 1;
+            transition: transform 0.1s;
+        }
+
+        .falling-heart:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: scaleIn 0.5s;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.5); }
+            to { transform: scale(1); }
+        }
+
+        .modal-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 42px;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+        }
+
+        .secret-message {
+            font-size: 24px;
+            color: #333;
+            line-height: 1.6;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        .play-again-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        .play-again-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(255, 107, 157, 0.6);
+        }
+
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .particle-effect {
+            position: absolute;
+            pointer-events: none;
+            font-size: 25px;
+            animation: particle-float 1s ease-out forwards;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .combo {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            font-weight: 700;
+            color: #ffd700;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+            opacity: 0;
+            z-index: 999;
+        }
+
+        @keyframes comboAnim {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .hearts-collected {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 90%;
+        }
+
+        .heart-icon {
+            font-size: 24px;
+            animation: heartBeat 0.5s;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <button class="music-toggle" id="musicToggle">Nyalakan music 🎵</button>
+
+    <div class="game-container">
+        <div class="header">
+            <h1 class="title">Tangkap Hatiku 💖</h1>
+            <p class="instruction">🎯 Tangkap 30 hati yang jatuh dan kamu akan melihat pesan rahasianya!</p>
+        </div>
+
+        <div class="score-board">
+            <div class="score"><span id="score">0</span> / 30</div>
+            <div class="score-label">Hati Tertangkap</div>
+        </div>
+
+        <div class="basket" id="basket">🧺</div>
+        
+        <div class="hearts-collected" id="heartsCollected"></div>
+        
+        <div class="combo" id="combo"></div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-title">Selamat! 🎉</div>
+            <div style="font-size: 60px; margin: 20px 0;">💖✨💖</div>
+            <div class="secret-message" id="secretMessage">
+                Omingg Kamu berhasil menangkap semua hatiku!<br>
+                💕 LOVE YOU 💕<br>
+            </div>
+            <button class="play-again-btn" id="playAgain">🔄 Main Lagi</button>
+        </div>
+    </div>
+
+    <!-- GANTI URL MUSIK DI BAWAH INI DENGAN FILE MP3 ANDA -->
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        <!-- Atau ganti dengan file lokal: <source src="music.mp3" type="audio/mpeg"> -->
+    </audio>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.volume = 0.3;
+        let isMusicPlaying = false;
+        
+        // Auto-play musik saat halaman dimuat
+        window.addEventListener('load', () => {
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+                musicToggle.textContent = '🔊';
+            }).catch(e => {
+                console.log('Auto-play diblokir, klik tombol musik untuk memulai');
+                musicToggle.textContent = '🎵';
+            });
+        });
+        
+        // Auto-play saat user pertama kali interaksi
+        document.addEventListener('click', function playOnFirstClick() {
+            if (!isMusicPlaying) {
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    musicToggle.textContent = '🔊';
+                }).catch(e => console.log('Play failed'));
+            }
+            document.removeEventListener('click', playOnFirstClick);
+        }, { once: true });
+        
+        const basket = document.getElementById('basket');
+        const scoreEl = document.getElementById('score');
+        const modal = document.getElementById('modal');
+        const playAgain = document.getElementById('playAgain');
+        const musicToggle = document.getElementById('musicToggle');
+        const heartsCollected = document.getElementById('heartsCollected');
+        const comboEl = document.getElementById('combo');
+        const stars = document.getElementById('stars');
+        
+        let score = 0;
+        let combo = 0;
+        let comboTimer = null;
+        let heartInterval;
+        let basketX = window.innerWidth / 2 - 60;
+
+        // Buat bintang-bintang
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = Math.random() * 3 + 's';
+            stars.appendChild(star);
+        }
+
+        // Musik latar
+        musicToggle.addEventListener('click', () => {
+            if (!isMusicPlaying) {
+                bgMusic.play().catch(e => console.log('Audio play failed:', e));
+                musicToggle.textContent = '🔊';
+                isMusicPlaying = true;
+            } else {
+                bgMusic.pause();
+                musicToggle.textContent = '🔇';
+                isMusicPlaying = false;
+            }
+        });
+
+        // Efek suara tangkap
+        function playCatchSound() {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.frequency.value = 800;
+            osc.type = 'sine';
+            
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.2);
+        }
+
+        // Efek suara kemenangan
+        function playWinSound() {
+            const frequencies = [523.25, 659.25, 783.99, 1046.50];
+            frequencies.forEach((freq, i) => {
+                setTimeout(() => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    
+                    osc.frequency.value = freq;
+                    osc.type = 'sine';
+                    
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                }, i * 150);
+            });
+        }
+
+        // Gerakkan keranjang dengan mouse
+        document.addEventListener('mousemove', (e) => {
+            basketX = e.clientX - 60;
+            basket.style.left = basketX + 'px';
+        });
+
+        // Gerakkan keranjang dengan touch
+        document.addEventListener('touchmove', (e) => {
+            basketX = e.touches[0].clientX - 60;
+            basket.style.left = basketX + 'px';
+        });
+
+        // Buat partikel efek
+        function createParticles(x, y) {
+            for (let i = 0; i < 5; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle-effect';
+                particle.textContent = ['✨', '💫', '⭐', '💖'][Math.floor(Math.random() * 4)];
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                
+                const angle = (Math.PI * 2 * i) / 5;
+                const distance = 50 + Math.random() * 30;
+                particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        // Tampilkan combo
+        function showCombo() {
+            if (combo >= 3) {
+                comboEl.textContent = `🔥 COMBO x${combo}! 🔥`;
+                comboEl.style.animation = 'none';
+                setTimeout(() => {
+                    comboEl.style.animation = 'comboAnim 0.8s';
+                }, 10);
+            }
+        }
+
+        // Buat hati jatuh
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'falling-heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * (window.innerWidth - 40) + 'px';
+            heart.style.top = '-40px';
+            
+            const duration = 3 + Math.random() * 2;
+            heart.style.animationDuration = duration + 's';
+            
+            document.querySelector('.game-container').appendChild(heart);
+
+            const checkCollision = setInterval(() => {
+                const heartRect = heart.getBoundingClientRect();
+                const basketRect = basket.getBoundingClientRect();
+                
+                if (
+                    heartRect.bottom >= basketRect.top &&
+                    heartRect.top <= basketRect.bottom &&
+                    heartRect.right >= basketRect.left &&
+                    heartRect.left <= basketRect.right
+                ) {
+                    clearInterval(checkCollision);
+                    heart.remove();
+                    
+                    score++;
+                    scoreEl.textContent = score;
+                    
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    playCatchSound();
+                    
+                    createParticles(heartRect.left, heartRect.top);
+                    
+                    // Tambah hati yang tertangkap
+                    const heartIcon = document.createElement('div');
+                    heartIcon.className = 'heart-icon';
+                    heartIcon.textContent = '💖';
+                    heartsCollected.appendChild(heartIcon);
+                    
+                    // Combo system
+                    combo++;
+                    clearTimeout(comboTimer);
+                    comboTimer = setTimeout(() => { combo = 0; }, 1500);
+                    showCombo();
+                    
+                    if (score >= 30) {
+                        clearInterval(heartInterval);
+                        setTimeout(() => {
+                            playWinSound();
+                            modal.style.display = 'flex';
+                        }, 500);
+                    }
+                }
+                
+                if (heartRect.top > window.innerHeight) {
+                    clearInterval(checkCollision);
+                    heart.remove();
+                }
+            }, 10);
+        }
+
+        // Mulai game
+        function startGame() {
+            score = 0;
+            combo = 0;
+            scoreEl.textContent = score;
+            heartsCollected.innerHTML = '';
+            modal.style.display = 'none';
+            
+            heartInterval = setInterval(() => {
+                createFallingHeart();
+            }, 800);
+        }
+
+        playAgain.addEventListener('click', startGame);
+
+        // Mulai game pertama kali
+        startGame();
+
+        // Posisi awal keranjang
+        basket.style.left = basketX + 'px';
+    </script>
+</body>
+</html>
